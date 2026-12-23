@@ -1,0 +1,82 @@
+{
+  "name": "Hushwood",
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": {
+      "$properties": { "StreamingEnabled": false, "FallenPartsDestroyHeight": -200 },
+      "Map": { "$path": "assets/Map.rbxm" }
+    },
+    "Players": { "$properties": { "CharacterAutoLoads": false } },
+    "Lighting": {
+      "$properties": {
+        "Ambient": [0.10, 0.125, 0.11],
+        "OutdoorAmbient": [0.17, 0.22, 0.23],
+        "Brightness": 2,
+        "ClockTime": 0.6,
+        "GeographicLatitude": 38,
+        "EnvironmentDiffuseScale": 0.25,
+        "EnvironmentSpecularScale": 0.35,
+        "ExposureCompensation": 0.5,
+        "GlobalShadows": true,
+        "Technology": "Future",
+        "LightingStyle": "Realistic",
+        "PrioritizeLightingQuality": true
+      },
+      "Atmosphere": {
+        "$className": "Atmosphere",
+        "$properties": {
+          "Density": 0.42, "Offset": 0.1, "Haze": 2.2, "Glare": 0,
+          "Color": [0.30, 0.38, 0.35], "Decay": [0.09, 0.13, 0.12]
+        }
+      },
+      "Grade": {
+        "$className": "ColorCorrectionEffect",
+        "$properties": { "Contrast": 0.04, "Saturation": -0.22, "TintColor": [0.94, 1.0, 0.95] }
+      },
+      "Bloom": {
+        "$className": "BloomEffect",
+        "$properties": { "Intensity": 0.35, "Size": 18, "Threshold": 1.4 }
+      }
+    },
+    "TextChatService": {
+      "$properties": { "ChatVersion": "TextChatService" },
+      "ChatWindowConfiguration": {
+        "$className": "ChatWindowConfiguration",
+        "$properties": { "VerticalAlignment": "Bottom", "HeightScale": 0.6, "WidthScale": 0.8 }
+      }
+    },
+    "SoundService": { "$properties": { "AmbientReverb": "StoneCorridor" } },
+    "ReplicatedStorage": {
+      "Shared": { "$path": "src/shared" },
+      "GameState": {
+        "$className": "Configuration",
+        "$attributes": {
+          "Stage": "Arrive", "Fuses": 0, "Pages": 0, "Digits": "_ _ _",
+          "Candles": 5, "Power": false, "HunterState": "Dormant"
+        }
+      },
+      "Remotes": {
+        "$className": "Folder",
+        "SetStance": { "$className": "RemoteEvent" },
+        "ToggleLight": { "$className": "RemoteEvent" },
+        "LeaveHiding": { "$className": "RemoteEvent" },
+        "SubmitCode": { "$className": "RemoteEvent" },
+        "OpenKeypad": { "$className": "RemoteEvent" },
+        "KeypadResult": { "$className": "RemoteEvent" },
+        "ShowNote": { "$className": "RemoteEvent" },
+        "Toast": { "$className": "RemoteEvent" },
+        "Caught": { "$className": "RemoteEvent" }
+      }
+    },
+    "ServerScriptService": { "Server": { "$path": "src/server" } },
+    "ServerStorage": {
+      "Hunter": { "$path": "assets/Hunter.rbxm" },
+      "Items": { "$path": "assets/Items.rbxm" }
+    },
+    "StarterGui": { "HushwoodGui": { "$path": "assets/HushwoodGui.rbxm" } },
+    "StarterPlayer": {
+      "$properties": { "CameraMode": "LockFirstPerson", "CharacterWalkSpeed": 13, "CharacterUseJumpPower": true, "CharacterJumpPower": 0 },
+      "StarterPlayerScripts": { "Client": { "$path": "src/client" } }
+    }
+  }
+}
