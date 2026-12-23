@@ -17,6 +17,7 @@
     <div id="prompt" hidden><kbd>E</kbd><span></span><i></i></div>
     <p id="hint" hidden>Press <kbd>F</kbd> to climb out</p>
     <p id="toast" role="status"></p>
+    <p id="maphint"><kbd>M</kbd> Map</p>
     <dl id="vitals">
       <div><dt>Breath</dt><dd><i id="breath"></i></dd></div>
       <div><dt>Noise</dt><dd><i id="noise"></i></dd></div>
@@ -28,6 +29,10 @@
     <article><h2></h2><p></p><footer><kbd>E</kbd> Put it down</footer></article>
   </section>
 
+  <section id="plan" class="over" hidden>
+    <article><h2></h2><svg viewBox="-78 -88 156 157" role="img" aria-label="Floor plan of the asylum"></svg><p></p><footer><span></span><span><kbd>M</kbd> Put it away</span></footer></article>
+  </section>
+
   <section id="keypad" class="over" hidden>
     <div class="plate">
       <output>_ _ _</output>
@@ -37,6 +42,12 @@
   </section>
 
   <section id="card" aria-live="polite"><h2></h2><p></p><button id="again" hidden>Go back in</button></section>
+
+  <section id="opening" hidden>
+    <video muted playsinline preload="auto" aria-hidden="true"></video>
+    <p aria-live="polite"></p>
+    <button id="skip" type="button"><kbd>Space</kbd> Skip</button>
+  </section>
 
   <section id="menu">
     <div class="column">
@@ -51,6 +62,7 @@
         <div><dt><kbd>C</kbd></dt><dd>Crouch</dd></div>
         <div><dt><kbd>E</kbd></dt><dd>Use, take, hide</dd></div>
         <div><dt><kbd>F</kbd></dt><dd>Flashlight, or climb out</dd></div>
+        <div><dt><kbd>M</kbd></dt><dd>Map</dd></div>
         <div><dt><kbd>Esc</kbd></dt><dd>Pause</dd></div>
       </dl>
       <details>

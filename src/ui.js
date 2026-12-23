@@ -1,5 +1,6 @@
 // Everything drawn over the picture: objective, prompts, notes, keypad and the full-screen cards.
 import { Config } from './config.js';
+import { drawPlan } from './plan.js';
 import { Story } from './story.js';
 
 const $ = (selector) => document.querySelector(selector);
@@ -20,6 +21,7 @@ export class Ui {
       keys.append(button);
     }
     $('#note').addEventListener('click', () => this.onLeave());
+    $('#plan').addEventListener('click', () => this.onLeave());
   }
   objective(o) { $('#objective').textContent = Story.Objectives[o.stage](o); }
   hud(on) { $('#hud').hidden = !on; }
@@ -42,12 +44,20 @@ export class Ui {
     this.fading = setTimeout(() => t.classList.remove('on'), 3400);
   }
   hush() { $('#toast').classList.remove('on'); }
-  get reading() { return !$('#note').hidden; }
+  get reading() { return !$('#note').hidden || !$('#plan').hidden; }
   get typing() { return !$('#keypad').hidden; }
   note([title, body]) {
     $('#note h2').textContent = title;
     $('#note p').textContent = body;
     $('#note').hidden = false;
+  }
+  plan(layout, state) {
+    const { Title, Key, Stages } = Story.Plan, goal = Stages[state.stage];
+    $('#plan h2').textContent = Title;
+    $('#plan svg').innerHTML = drawPlan(layout, { ...state, goal });
+    $('#plan p').textContent = goal?.text ?? '';
+    $('#plan footer span').textContent = Key;
+    $('#plan').hidden = false;
   }
   keypad() {
     this.entered = '';
@@ -56,6 +66,7 @@ export class Ui {
   }
   close() {
     $('#note').hidden = true;
+    $('#plan').hidden = true;
     $('#keypad').hidden = true;
   }
   show(text) {

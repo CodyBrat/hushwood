@@ -3,6 +3,7 @@ import { loadAssets } from './assets.js';
 import { Config } from './config.js';
 import { Game } from './game.js';
 import { Lights } from './lights.js';
+import { Opening } from './opening.js';
 import { Picture } from './picture.js';
 import { Input, Player } from './player.js';
 import { Solids } from './solids.js';
@@ -12,6 +13,7 @@ import { Ui } from './ui.js';
 import { buildWorld } from './world.js';
 
 const $ = (s) => document.querySelector(s);
+const film = Object.values(import.meta.glob('./video/opening.mp4', { eager: true, query: '?url', import: 'default' }))[0]; // optional
 const canvas = $('#view'), ui = new Ui(), sound = new Sound(), input = new Input(canvas);
 
 const saved = (() => { try { return JSON.parse(localStorage.getItem('hushwood')) ?? {}; } catch { return {}; } })();
@@ -41,23 +43,25 @@ async function boot() {
   bind('#quality', 'quality', (v) => { if (v !== picture.chosen) { picture.chosen = v; picture.setQuality(v); } });
   bind('#steady', 'steady', (v) => { player.calm = v; });
 
-  // menu -> playing <-> paused; "over" after a win or a loss
+  // menu -> opening -> playing <-> paused; "over" after a win or a loss
   let mode = 'menu', holding = 0, wantsLock = false;
   const play = async () => {
-    if (mode === 'playing') return;
-    const fresh = mode === 'menu';
+    if (mode === 'playing' || mode === 'opening') return;
+    const first = mode === 'menu' && !opening.started, again = mode === 'menu' && opening.started, telling = first || opening.telling;
+    input.pressed.length = 0; // the Enter that pressed the button is not a skip
     ui.menu(false);
-    ui.hud(true);
+    ui.hud(!telling);
     canvas.focus();
-    mode = 'playing';
+    mode = telling ? 'opening' : 'playing';
     wantsLock = true;
     sound.start().catch((error) => console.error(error));
     sound.pause(false);
-    if (fresh) intro();
+    if (first) opening.start(); else if (telling) opening.resume(); else if (again) intro();
     await input.capture();
   };
   const pause = () => {
-    if (mode !== 'playing') return;
+    if (mode !== 'playing' && mode !== 'opening') return;
+    opening.pause();
     mode = 'paused';
     wantsLock = false;
     input.release();
@@ -72,6 +76,18 @@ async function boot() {
     ui.card(1, 0, [Story.Title, Story.Subtitle]);
     game.after(3.2, () => ui.card(0, 2.5));
   };
+  const opening = new Opening({
+    script: Story.Opening, root: $('#opening'), film, sound,
+    onReveal: () => {
+      mode = 'playing';
+      frames = 0; // work out what is in view before the first frame
+      game.refresh();
+      ui.hud(true);
+      canvas.focus();
+      game.after(4.5, () => ui.toast(Story.Toasts.Plan));
+    },
+  });
+  $('#skip').addEventListener('click', () => opening.skip());
   $('#play').addEventListener('click', play);
   $('#again').addEventListener('click', () => {
     game.reset();
@@ -86,12 +102,13 @@ async function boot() {
   game.onScreensClosed = () => { if (mode === 'playing' && !input.active) input.capture(); };
   ui.onLeave = leaveScreen;
   ui.onKey = () => sound.play('Beep');
-  document.addEventListener('pointerlockchange', () => { if (!input.locked && wantsLock && mode === 'playing' && !ui.typing) pause(); });
+  document.addEventListener('pointerlockchange', () => { if (!input.locked && wantsLock && (mode === 'opening' || (mode === 'playing' && !ui.typing))) pause(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   canvas.addEventListener('click', () => { if (mode === 'playing' && !input.locked && !ui.typing) input.capture(); });
 
   const keys = (frozen) => {
     for (const e of input.pressed.splice(0)) {
+      if (mode === 'opening') { if (e.code === 'Escape') pause(); else if (['Space', 'Enter'].includes(e.code)) opening.skip(); continue; }
       if (mode !== 'playing') continue;
       if (e.code === 'Escape') { if (ui.reading || ui.typing) leaveScreen(); else if (input.free) pause(); continue; }
       if (ui.typing) {
@@ -99,9 +116,10 @@ async function boot() {
         else if (e.code === 'Backspace') ui.press('Clear');
         continue;
       }
-      if (ui.reading) { if (['KeyE', 'KeyF', 'Enter', 'Space'].includes(e.code)) { leaveScreen(); used = true; } continue; }
+      if (ui.reading) { if (['KeyE', 'KeyF', 'KeyM', 'Enter', 'Space'].includes(e.code)) { leaveScreen(); used = true; } continue; }
       if (frozen) continue;
-      if (e.code === 'KeyF') {
+      if (e.code === 'KeyM') game.readPlan();
+      else if (e.code === 'KeyF') {
         if (player.hidden) game.leaveHiding();
         else { sound.play('Click'); player.light = !player.light && player.battery > 0; }
       } else if (e.code === 'KeyC' || e.code === 'ControlLeft') player.crouching = !player.crouching;
@@ -121,6 +139,11 @@ async function boot() {
     time += dt;
     const frozen = mode !== 'playing' || ui.reading || ui.typing || !!game.caught || player.out;
     keys(frozen);
+    if (opening.telling) { // the film covers the screen, so the world rests, paused or not
+      opening.update(raw);
+      input.look.x = input.look.y = 0;
+      if (opening.telling) return;
+    }
     if (running) {
       player.update(dt, frozen);
       game.update(dt);

@@ -5,6 +5,7 @@ import { Batch } from './shapes.js';
 import { Hunter } from './hunter.js';
 import { Hush } from './hush.js';
 import { Objectives } from './objectives.js';
+import { roomAt } from './plan.js';
 import { setFor, surfaceMaterial, tintFor } from './assets.js';
 import { Grid, Solids, flatGap } from './solids.js';
 import { Story } from './story.js';
@@ -58,6 +59,7 @@ export class Game {
     this.hunted = false;
     this.hush.root.visible = false;
     this.lastCode = -9;
+    this.been = new Set();
     this.grid.open = new Set();
     for (const door of this.world.doors) {
       door.locked = door.lock;
@@ -89,7 +91,7 @@ export class Game {
   }
 
   // ---------------------------------------------------------------- items
-  place(name, part, taken) {
+  place(name, part, taken, label = null) {
     const { groups, parts } = this.kit.items, index = groups.findIndex((g) => g.name === name), object = new THREE.Group(), prompt = parts.find((p) => p.g === index && p.prompt).prompt;
     for (const piece of parts.filter((p) => p.g === index)) {
       const set = setFor(piece), batch = new Batch();
@@ -102,7 +104,7 @@ export class Game {
     object.position.copy(spot(part));
     object.rotation.y = Math.random() * 6.28;
     this.world.scene.add(object);
-    const item = { object, at: object.position.clone(), range: prompt.range, label: `${prompt.action} ${prompt.object.toLowerCase()}` };
+    const item = { object, at: object.position.clone(), range: prompt.range, label: label ?? `${prompt.action} ${prompt.object.toLowerCase()}` };
     item.use = () => {
       if (!taken()) return;
       this.world.scene.remove(object);
@@ -208,12 +210,17 @@ export class Game {
     this.unlock('Code', true);
     this.refresh();
     this.ui.toast(Story.Toasts.CodeRight);
-    this.place('Key', this.tagged('KeySpot')[0], () => {
-      if (!this.objectives.takeKey()) return false;
-      this.ui.toast(Story.Toasts.Key);
-      this.hunter.enrage({ x: 23, z: -76 }); // the isolation wing, behind you, with a head start for you
+    const [desk] = this.tagged('KeySpot');
+    this.place('Page', desk, () => {
+      this.ui.note(Story.File);
+      this.place('Key', desk, () => {
+        if (!this.objectives.takeKey()) return false;
+        this.ui.toast(Story.Toasts.Key);
+        this.hunter.enrage({ x: 23, z: -76 }); // the isolation wing, behind you, with a head start for you
+        return true;
+      });
       return true;
-    });
+    }, 'Read the sealed file');
   }
   openFront() {
     if (!this.objectives.unlockFront()) return;
@@ -295,6 +302,16 @@ export class Game {
     return close;
   }
 
+  // ---------------------------------------------------------------- the paper map
+  readPlan() {
+    const { position: p, view } = this.player;
+    this.sound.play('Paper');
+    this.ui.plan(this.kit.rooms, {
+      player: { x: p.x, z: p.z, yaw: view.yaw }, been: this.been, stage: this.objectives.stage,
+      locked: new Set(this.world.doors.filter((d) => d.locked && !d.open).map((d) => d.locked)),
+    });
+  }
+
   // ---------------------------------------------------------------- using things
   closeScreens() {
     this.ui.close();
@@ -338,6 +355,8 @@ export class Game {
     for (const door of this.world.doors) this.turnDoor(door, dt);
     const { player: p, objectives: o } = this;
     if (!this.over && !p.out) {
+      const room = roomAt(this.kit.rooms.rooms, p.position.x, p.position.z);
+      if (room) this.been.add(room);
       if (o.stage === 'Arrive' && p.position.z < 46) this.lockIn();
       if (o.stage === 'Outside' && p.position.z > Config.Round.EscapeZ) this.finish(true);
     }

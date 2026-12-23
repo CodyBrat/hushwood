@@ -13,6 +13,7 @@ const FILES = {
   Generator: ['Generator', { volume: 0.9, range: 160 }],
   Pickup: ['Pickup', { volume: 0.5 }], Paper: ['Paper', { volume: 0.5 }], Beep: ['Beep', { volume: 0.4 }],
   Alarm: ['Alarm', { volume: 0.9, range: 200 }], Click: ['Click', { volume: 0.5 }],
+  ...Object.fromEntries(Array.from({ length: 9 }, (_, i) => [`Voice${i + 1}`, [`voice${i + 1}`, { volume: 1 }]])), // the narrator in the opening
 };
 
 export class Sound {
@@ -81,6 +82,12 @@ export class Sound {
     }
     s.start(0, o.start ?? 0);
     return voice;
+  }
+  fade(voice, seconds) {
+    const now = this.context.currentTime, g = voice.gain.gain;
+    g.setValueAtTime(g.value, now);
+    g.linearRampToValueAtTime(0, now + seconds);
+    try { voice.source.stop(now + seconds + 0.1); } catch { /* already over */ }
   }
   bed(name, on, seconds) {
     const bed = (this.beds[name] ??= { on: false });

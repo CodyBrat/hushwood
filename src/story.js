@@ -13,16 +13,59 @@ export const Story = {
     Outside: () => 'Get to the gate',
     Won: () => '', Lost: () => '',
   },
-  Notes: {
-    Gate: ['Nailed to the gate', 'HUSHWOOD ASYLUM\nClosed by order of the county, 1961.\n\nThe woods have taken it back. Let them keep it.\n\nIf you hear someone humming, she has not heard you yet.\nBe grateful, and be quiet.'],
-    Lobby: ['Night staff notice', '1. Walk on the moss. It swallows your steps.\n2. Mind the broken glass. She will hear it from the far wing.\n3. If the lights stutter, stop talking and find a locker.\n4. Do NOT hide while she is looking at you. She remembers doors.\n\nFive candles on the desk. Please do not let them all go out.'],
-    Ward: ["Nurse's diary", 'Dr. Voss calls it the Quiet Cure. Wet moss, packed in the ears, until the patient stops hearing what upsets them.\n\nBed nine has been humming since Tuesday. She does not stop to breathe.'],
-    Treatment: ['Treatment record: O. Marrow', 'Odile Marrow, 26. Complaint: sings at night.\n\nDay 4: moss applied.\nDay 11: moss has rooted. Patient smiling.\nDay 12: we closed the smile with thread. She is still smiling.'],
-    Chapel: ['Scratched into a pew', 'we prayed for quiet\nand quiet came\nand it had such long hands'],
-    Isolation: ['Written on the cell wall', 'HE KEEPS THE FRONT KEY IN HIS OFFICE\nHE LOCKED IT WITH MY NUMBERS\n\nI let him keep the key.\nI kept everything else.'],
+  // The film before the game, in seconds. `voice` is the narrator's file in public/audio (sound.js: Voice1 to Voice9).
+  Opening: {
+    reveal: 70, fade: 3.2,
+    lines: [
+      { at: 2, to: 7.2, voice: 1, text: 'Hushwood Asylum closed in 1961.' },
+      { at: 8, to: 12.6, voice: 2, text: 'The woods have been taking it back ever since.' },
+      { at: 14, to: 19.6, voice: 3, text: 'My mother, Evelyn, worked there. She died last week.' },
+      { at: 20.3, to: 24.8, voice: 4, text: 'She left me a letter, with one request.' },
+      { at: 26, to: 30.6, voice: 5, text: 'And she left me a tape. A woman, humming.' },
+      { at: 31.5, to: 38, voice: 6, text: 'I have known that song all my life. Nobody taught it to me.' },
+      { at: 39.6, to: 45.4, voice: 7, text: '\u201cFind the file from Ward B,\u201d she wrote. \u201cBring it home.\u201d' },
+      { at: 47.5, to: 52, voice: 8, text: 'And never walk where the glass is broken.' },
+      { at: 53.8, to: 60, voice: 9, text: 'Five candles burn inside. Don\u2019t let them all go out.' },
+      { at: 64.2, to: 69, text: 'HUSHWOOD\nChapter One: The Quiet Cure', title: true },
+    ],
+    sounds: [
+      { at: 0, bed: 'Drone' }, { at: 13.2, play: 'Paper' }, { at: 25.2, play: 'Click' }, { at: 25.6, play: 'Lullaby', volume: 0.2 },
+      { at: 46.6, play: 'Heartbeat', volume: 0.5 }, { at: 48.2, play: 'Heartbeat', volume: 0.55 }, { at: 49.8, play: 'Heartbeat', volume: 0.6 }, { at: 51.4, play: 'Heartbeat', volume: 0.7 },
+      { at: 52.6, play: 'DoorCreak', volume: 0.5 }, { at: 63.6, play: 'DoorSlam', volume: 0.7 },
+    ],
   },
-  page: (index, digit) => ['Torn page', `The paper is damp and covered in one number, written hundreds of times.\n\nThe ${['first', 'second', 'third'][index]} number is  ${digit}`],
+  Notes: {
+    Gate: ['Demolition notice', 'County Order 418\n\nHushwood Asylum is sealed until it is torn down in the morning. Trespassers will be arrested.\n\nThe front doors lock from the inside. The old brass key was never found.\n\nIf you hear singing, leave.'],
+    Lobby: ["Night watchman's rules", 'Keep your voice down. She hunts by ear and by eye.\n\nStay on the moss. It swallows every step. Never cross broken glass.\n\nHide in a locker, but only if she did not see you get in.\n\nFive candles burn tonight. Each time she catches you, one goes out. After five, you stay.'],
+    Ward: ["Nurse's log, page 14", 'Odile Marrow, 26, still hums after lights out. It is not a song for herself.\n\nIt is slow and gentle enough to rock a cradle. She repeats it until her throat bleeds.\n\nDr. Voss says the ward must be quiet before Friday.'],
+    Treatment: ['The Quiet Cure', 'First, damp forest moss, packed deep into both ears. She cried when it took root.\n\nSecond, black waxed thread across the lips, so the humming cannot get out.\n\nShe leans on the wall and hums through her nose. She is still listening for something.'],
+    Chapel: ['Five candles', 'Someone lights five candles here before nightfall. One for each breath a mother counts before she turns out the light.\n\nUnder the pew is a small knitted boot, stiff with moss.\n\nThe chapel ledger says no children were ever kept at Hushwood.'],
+    Isolation: ['Scratched beside the door', 'When they took the bundle from Ward B, she tore at this floor until her nails were gone. Her hands grew long from reaching through the grate.\n\nDr. Voss keeps the front door key in his office. He locked it with her patient number. Three pages have it.'],
+  },
+  page: (index, digit) => ["Torn patient's page", `${[
+    'I still remember the rain on the glass, the night it was born.',
+    'I hummed through the thread until the crying stopped.',
+    'They say there was no baby. I counted the fingers. Do not tell the doctor.',
+  ][index]}\n\nThe ${['first', 'second', 'third'][index]} number is  ${digit}`],
+  // Lies on top of the key, so nobody leaves without reading it.
+  File: ['Sealed file: Ward B', 'November 14, 1960\n\nDr. Voss wants Odile Marrow\u2019s newborn gone before morning. The crying spoils his cure. I am taking the baby out through the front door tonight.\n\nIf I ever send you back for this, it is because I was too afraid to say it.\n\nI was never a clerk. I was the midwife. Odile is your mother. The song was always for you.\n\nEvelyn'],
+  // The paper map: what to circle at each stage, and one line of help under it.
+  Plan: {
+    Title: 'Hushwood Asylum, ground floor',
+    Key: 'Arrow: you.  Red door: locked.  Bolt: fuse box.  Tick: been there.',
+    Stages: {
+      Arrive: { at: [0, 52], r: 8, text: 'The front doors are the only way in.' },
+      Fuses: { at: [-6, -66], r: 17, text: 'The fuses are hidden in the rooms. They belong in the generator room.' },
+      Insert: { at: [-6, -66], r: 17, text: 'Take the fuses to the box in the generator room.' },
+      Pages: { at: [30, -62], r: 13, text: 'The pages are hidden in the rooms. One is in the isolation wing, open now.' },
+      Code: { at: [58, -66], r: 13, text: 'The numbers open the director\u2019s office.' },
+      Key: { at: [58, -66], r: 13, text: 'The file from Ward B is in the director\u2019s office.' },
+      Escape: { at: [0, 52], r: 8, text: 'The front doors. Run.' },
+      Outside: { at: [0, 63], r: 6, text: 'Follow the path to the gate.' },
+    },
+  },
   Toasts: {
+    Plan: 'You brought a map of the asylum. Press M to read it.',
     Slam: 'The doors slam shut behind you.',
     NoPower: 'An electric lock. There is no power.',
     FrontLocked: 'Chained from the inside. The director had the key.',
@@ -38,6 +81,6 @@ export const Story = {
     Wake: 'Somewhere in the building, someone starts to hum.',
     Dragged: 'She saw you hide.',
   },
-  Won: ['YOU GOT OUT', 'Behind you, the humming starts again.'],
-  Lost: ['HUSH NOW', 'The last candle is out.'],
+  Won: ['OUT THE IRON GATE', 'The doors shut on her humming. At the gate you still hear the lullaby.\nIt is coming from your own throat.\n\nAt the bottom of the file, under black wax: Transfer 20.\nSent to a second clinic across the valley. It never closed.'],
+  Lost: ['BACK TO SLEEP', 'The last candle goes out. Long, mossy hands tuck you in against the floor.\nShe starts to hum again. You will not leave through that door.'],
 };

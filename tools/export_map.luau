@@ -77,5 +77,11 @@ fs.writeFile("public/data/map.json", net.encode("json", export(map)))
 local items = roblox.deserializeModel(fs.readFile("../hushwood-roblox/assets/Items.rbxm"))[1]
 fs.writeFile("public/data/items.json", net.encode("json", export(items)))
 local layout = require("../../hushwood-roblox/tools/layout")
-fs.writeFile("public/data/rooms.json", net.encode("json", { rooms = layout.rooms, height = layout.HEIGHT }))
+local openings = {}
+for _, o in layout.openings do -- windows are not on the paper map
+	if o.kind ~= "window" then
+		table.insert(openings, { axis = o.axis, line = o.line, at = o.at, width = o.width, kind = o.kind, lock = o.lock, name = o.name })
+	end
+end
+fs.writeFile("public/data/rooms.json", net.encode("json", { rooms = layout.rooms, height = layout.HEIGHT, openings = openings }))
 print("map exported")

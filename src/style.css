@@ -25,13 +25,22 @@ kbd { font: 600 0.78em/1 ui-sans-serif, system-ui, sans-serif; display: inline-b
 #vitals #battery { background: #c9c08a; }
 
 .over { position: fixed; inset: 0; display: grid; place-items: center; background: #000a; padding: 16px; }
-#note article { width: min(92vw, 30em); max-height: 88vh; overflow: auto; padding: 2.6em 2.6em 1.6em; color: #211d15; font-family: var(--type);
+#note article, #plan article { width: min(92vw, 30em); max-height: 88vh; overflow: auto; padding: 2.6em 2.6em 1.6em; color: #211d15; font-family: var(--type);
   background: radial-gradient(circle at 82% 12%, #6d572e55, transparent 32%), radial-gradient(circle at 8% 92%, #4d432a66, transparent 40%), linear-gradient(100deg, #b7ab87, #c6bb98 45%, #a89b76);
   box-shadow: 0 24px 80px #000, inset 0 0 70px #4a3b1c88; transform: rotate(-0.8deg); clip-path: polygon(0 1%, 22% 0, 47% 0.8%, 78% 0, 100% 1.2%, 99.2% 38%, 100% 71%, 99% 100%, 60% 99.2%, 31% 100%, 0.6% 99%, 0 55%); }
-#note h2 { font-size: 1.12rem; margin-bottom: 1em; }
+#note h2, #plan h2 { font-size: 1.12rem; margin-bottom: 1em; }
 #note p { white-space: pre-line; line-height: 1.6; }
-#note footer { margin-top: 1.8em; font: 14px var(--serif); color: #4b412b; }
-#note kbd { background: #2b251855; border-color: #2b2518aa; color: #211d15; }
+#note footer, #plan footer { margin-top: 1.8em; font: 14px var(--serif); color: #4b412b; }
+#note kbd, #plan kbd { background: #2b251855; border-color: #2b2518aa; color: #211d15; }
+
+#plan article { width: min(94vw, 88vh); max-height: 97vh; padding: 1.5em 1.9em 1.1em; transform: rotate(0.5deg); }
+#plan h2 { margin-bottom: 0.4em; }
+#plan svg { display: block; width: 100%; max-height: 70vh; }
+#plan text { font: 4.1px var(--type); fill: #2b2417; text-anchor: middle; }
+#plan .aside { font-size: 3.4px; text-anchor: start; }
+#plan p { color: #7d1c13; line-height: 1.4; }
+#plan footer { margin-top: 0.6em; display: flex; justify-content: space-between; gap: 1em; }
+#maphint { position: absolute; right: 3vw; bottom: 3.4vh; font-size: 14px; color: var(--dim); }
 
 .plate { padding: 26px; width: 300px; background: linear-gradient(160deg, #4b514b, #2a2f2b 60%, #1d211e); border: 1px solid #000; box-shadow: 0 20px 70px #000, inset 0 1px 0 #ffffff26; }
 .plate output { display: block; font: 34px/1.6 ui-monospace, Menlo, monospace; text-align: center; letter-spacing: 0.1em; color: #ff9c55; background: #120906; margin-bottom: 16px; text-shadow: 0 0 12px #ff7a2a99; }
@@ -42,13 +51,21 @@ kbd { font: 600 0.78em/1 ui-sans-serif, system-ui, sans-serif; display: inline-b
 
 #card { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; background: #000; opacity: 0; pointer-events: none; }
 #card h2 { font-weight: 400; font-size: clamp(38px, 6vw, 84px); letter-spacing: 0.08em; }
-#card p { color: var(--dim); font-size: clamp(17px, 1.5vw, 22px); font-style: italic; }
+#card p { color: var(--dim); font-size: clamp(17px, 1.5vw, 22px); font-style: italic; white-space: pre-line; max-width: min(88vw, 40em); }
 button { font-family: inherit; }
 #card button, #play { font-size: 21px; padding: 0.55em 1.8em; color: #14100a; background: var(--ember); border: 0; cursor: pointer; }
 #card button { margin-top: 28px; pointer-events: auto; }
 #card button:hover, #play:hover:enabled { background: #eda15f; }
 #play:disabled { background: #2c302b; color: var(--dim); cursor: progress; }
 :focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; }
+
+#opening { position: fixed; inset: 0; background: #000; opacity: 0; }
+#opening video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#opening p { position: absolute; left: 50%; bottom: 13vh; transform: translateX(-50%); width: min(88vw, 34em); text-align: center; white-space: pre-line; font-size: clamp(20px, 2vw, 30px); line-height: 1.45; text-shadow: 0 0 14px #000, 0 1px 4px #000; opacity: 0; transition: opacity 0.7s; }
+#opening p.on { opacity: 1; transition: opacity 1.1s; }
+#opening p.title { bottom: 50%; transform: translate(-50%, 50%); color: var(--dim); font-style: italic; }
+#opening p.title::first-line { font-size: clamp(38px, 6vw, 84px); font-style: normal; letter-spacing: 0.08em; color: var(--bone); }
+#skip { position: absolute; right: 3vw; bottom: 3.4vh; font-size: 15px; color: var(--dim); background: none; border: 0; cursor: pointer; }
 
 #menu { position: fixed; inset: 0; overflow: auto; background: linear-gradient(90deg, #030505e8 0%, #030505a0 30%, #03050500 58%); }
 #menu .column { min-height: 100%; width: min(100%, 30rem); padding: 5vh 5vw; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }

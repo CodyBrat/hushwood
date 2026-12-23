@@ -21,12 +21,13 @@ Then open http://127.0.0.1:4173/. While editing, use `npm run dev` and http://12
 | C | Crouch (quiet, and below her line of sight) |
 | E | Use, take, read, hide (hold for some) |
 | F | Flashlight, or climb out of a hiding place |
+| M | Map: where you are, where to go, locked doors |
 | Esc | Pause and settings |
 
 ## Change things
 
 - `src/config.js`: every number, such as speeds, how far she sees, how close she gets (`KillRange`), candles.
-- `src/story.js`: all the text.
+- `src/story.js`: all the text, and the timing of the opening film (`src/video/opening.mp4`).
 - `src/sound.js`: which file plays for what, and how loud.
 - `src/lights.js`, `src/picture.js`: brightness, flashlight, film look.
 
@@ -51,4 +52,5 @@ node tools/make_textures.mjs
 
 - Surface textures: [ambientCG](https://ambientcg.com), CC0.
 - Chase music: "Horror Chase Chapter 2" by Fesliyan Studios. Free for non-commercial use; check their licence before earning money from the game.
+- Opening film: pictures made with Google Gemini; narration by [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), an AI voice (Apache 2.0).
 - 3D engine: [three.js](https://threejs.org), MIT.
