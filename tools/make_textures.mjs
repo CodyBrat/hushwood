@@ -1,5 +1,5 @@
 // Downloads the CC0 texture sets from ambientCG and makes web-sized copies.
-// node web/tools/make_textures.mjs [folder that already holds the unzipped sets]
+// node tools/make_textures.mjs [folder that already holds the unzipped sets]
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -7,7 +7,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 
 const run = promisify(execFile);
-const OUT = 'web/public/textures';
+const OUT = 'public/textures';
 // name in the game: [ambientCG set, studs per repeat]
 const SETS = {
   Brick: ['Bricks097', 9], Cardboard: ['Ground054', 3], CeramicTiles: ['Tiles107', 9], Concrete: ['Concrete044D', 12],

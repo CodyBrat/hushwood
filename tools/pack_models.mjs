@@ -1,10 +1,10 @@
-// Unpacks the sculpted models (src/client/Models) into small binary files the browser can load.
-// node web/tools/pack_models.mjs
+// Unpacks the sculpted models (src/client/Models in hushwood-roblox, cloned beside this folder) into small binary files the browser can load.
+// node tools/pack_models.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
-const FROM = 'src/client/Models', TO = 'web/public/models', TEX = 'web/public/textures';
+const FROM = '../hushwood-roblox/src/client/Models', TO = 'public/models', TEX = 'public/textures';
 const DIGIT = new Uint8Array(128);
 [...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'].forEach((c, i) => { DIGIT[c.charCodeAt(0)] = i; });
 

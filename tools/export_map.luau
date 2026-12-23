@@ -1,5 +1,5 @@
--- Turns the finished map into JSON for the browser. Reads ../assets, never writes to it.
--- From the project folder: lune run web/tools/export_map
+-- Turns the finished map into JSON for the browser. Reads the Roblox project next door, never writes to it.
+-- From this folder, with hushwood-roblox cloned beside it: lune run tools/export_map
 local fs = require("@lune/fs")
 local net = require("@lune/serde")
 local roblox = require("@lune/roblox")
@@ -72,10 +72,10 @@ local function export(root)
 	return { parts = parts, groups = groups }
 end
 
-local map = roblox.deserializeModel(fs.readFile("assets/Map.rbxm"))[1]
-fs.writeFile("web/public/data/map.json", net.encode("json", export(map)))
-local items = roblox.deserializeModel(fs.readFile("assets/Items.rbxm"))[1]
-fs.writeFile("web/public/data/items.json", net.encode("json", export(items)))
-local layout = require("../../tools/layout")
-fs.writeFile("web/public/data/rooms.json", net.encode("json", { rooms = layout.rooms, height = layout.HEIGHT }))
+local map = roblox.deserializeModel(fs.readFile("../hushwood-roblox/assets/Map.rbxm"))[1]
+fs.writeFile("public/data/map.json", net.encode("json", export(map)))
+local items = roblox.deserializeModel(fs.readFile("../hushwood-roblox/assets/Items.rbxm"))[1]
+fs.writeFile("public/data/items.json", net.encode("json", export(items)))
+local layout = require("../../hushwood-roblox/tools/layout")
+fs.writeFile("public/data/rooms.json", net.encode("json", { rooms = layout.rooms, height = layout.HEIGHT }))
 print("map exported")

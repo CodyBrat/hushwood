@@ -1,44 +1,54 @@
 # Hushwood
 
-A first-person co-op horror chapter for Roblox. An asylum in the woods, grown over with moss, and a patient called the Hush who hunts by sound.
+A first-person horror game for the browser, set in an abandoned asylum in the woods. One player, keyboard and mouse.
 
-## Play it
+The Roblox version lives in its own repo: [hushwood-roblox](https://github.com/CodyBrat/hushwood-roblox).
 
-1. Install Roblox Studio from https://create.roblox.com and sign in.
-2. Open `Hushwood.rbxl`.
-3. Press Play. The detailed models appear a few seconds after the title card.
+## Play
 
-| Action | Keyboard | Controller |
-|---|---|---|
-| Run | Shift | L2 |
-| Crouch | C or Ctrl | R3 |
-| Flashlight / leave a hiding spot | F | X |
-| Use | E | on-screen prompt |
+```bash
+npm install
+npm run build
+npm run preview
+```
 
-Moss hides your footsteps. Broken glass gives you away. Don't hide while she is looking at you.
+Then open http://127.0.0.1:4173/. While editing, use `npm run dev` and http://127.0.0.1:5173/ instead: it reloads as you save.
 
-## Turn the sound on
-
-The game is silent until the files in `audio/` are uploaded to your Roblox account.
-
-1. In Studio, open the Asset Manager and import every file in `audio/`.
-2. Copy each asset id into the matching line of `src/shared/Sounds.luau`, as `Id = "rbxassetid://123"`. Recordings such as `chase1.mp3` go on the line whose comment names them.
-
-## Before you publish
-
-Turn on Experience Settings > Security > Allow Mesh / Image APIs. Without it, players see plain stand-in shapes instead of the detailed models.
+| Key | Does |
+|---|---|
+| W A S D | Walk |
+| Shift | Run (loud, and you run out of breath) |
+| C | Crouch (quiet, and below her line of sight) |
+| E | Use, take, read, hide (hold for some) |
+| F | Flashlight, or climb out of a hiding place |
+| Esc | Pause and settings |
 
 ## Change things
 
-- `src/shared/Config.luau`: speeds, hearing, sight, battery, number of candles
-- `src/shared/Story.luau`: notes, objectives, messages
-- `tools/layout.luau`: the floor plan; `tools/build_map.luau`: props and lights
-- `tools/sculpt/`: the monster, trees, moss and wall damage
+- `src/config.js`: every number, such as speeds, how far she sees, how close she gets (`KillRange`), candles.
+- `src/story.js`: all the text.
+- `src/sound.js`: which file plays for what, and how loud.
+- `src/lights.js`, `src/picture.js`: brightness, flashlight, film look.
 
-Edit scripts here rather than in Studio, then rebuild. The tools are listed in `rokit.toml` (install Rokit, then run `rokit install`).
+To replace a sound, put a file with the same name in `public/audio`. `chase1` and `drone1` there are shortened copies and
+`lulaby2` is a louder one; the full originals are in the `audio` folder of hushwood-roblox.
 
+## Check
+
+`npm test` runs the rules, the map (everything reachable, every lock holds) and the monster (never stuck, reaches every hiding place).
+
+## Rebuild the data
+
+Only needed after changing the Roblox map or models. Clone hushwood-roblox beside this folder, then run from here:
+
+```bash
+lune run tools/export_map
+node tools/pack_models.mjs
+node tools/make_textures.mjs
 ```
-lune run tools/build_map                         # after changing the layout or props
-lune run tests/run                               # rules, monster behaviour, map checks
-rojo build default.project.json -o Hushwood.rbxl
-```
+
+## Credits
+
+- Surface textures: [ambientCG](https://ambientcg.com), CC0.
+- Chase music: "Horror Chase Chapter 2" by Fesliyan Studios. Free for non-commercial use; check their licence before earning money from the game.
+- 3D engine: [three.js](https://threejs.org), MIT.
