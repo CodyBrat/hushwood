@@ -1,0 +1,258 @@
+{
+ "Fern": {
+  "vertices": 936,
+  "indices": 936,
+  "textured": false,
+  "size": [
+   1.704,
+   0.3032,
+   1.9
+  ],
+  "center": [
+   0.0257,
+   0.1706,
+   -0.0668
+  ],
+  "double": true
+ },
+ "HushArmLeft": {
+  "vertices": 3272,
+  "indices": 19500,
+  "textured": false,
+  "size": [
+   0.3145,
+   3.6787,
+   1.0204
+  ],
+  "center": [
+   -1.0778,
+   2.4891,
+   -0.4172
+  ],
+  "double": false
+ },
+ "HushArmRight": {
+  "vertices": 3272,
+  "indices": 19500,
+  "textured": false,
+  "size": [
+   0.3145,
+   3.6787,
+   1.0204
+  ],
+  "center": [
+   1.0778,
+   2.4891,
+   -0.4172
+  ],
+  "double": false
+ },
+ "HushHair": {
+  "vertices": 17352,
+  "indices": 51108,
+  "textured": false,
+  "size": [
+   2.1467,
+   4.2045,
+   1.9703
+  ],
+  "center": [
+   0,
+   5.9583,
+   0.0558
+  ],
+  "double": true
+ },
+ "HushHead": {
+  "vertices": 8385,
+  "indices": 48543,
+  "textured": true,
+  "size": [
+   1.1358,
+   2.2187,
+   1.6377
+  ],
+  "center": [
+   0,
+   6.8693,
+   -0.1302
+  ],
+  "double": false
+ },
+ "HushShroud": {
+  "vertices": 9480,
+  "indices": 41736,
+  "textured": false,
+  "size": [
+   3.3113,
+   6.4003,
+   2.9868
+  ],
+  "center": [
+   0.1126,
+   3.2501,
+   0.368
+  ],
+  "double": true
+ },
+ "HushSleeveLeft": {
+  "vertices": 780,
+  "indices": 3834,
+  "textured": false,
+  "size": [
+   0.9559,
+   3.14,
+   0.9924
+  ],
+  "center": [
+   -1.0323,
+   4.27,
+   -0.1541
+  ],
+  "double": true
+ },
+ "HushSleeveRight": {
+  "vertices": 780,
+  "indices": 3834,
+  "textured": false,
+  "size": [
+   0.9559,
+   3.14,
+   0.9924
+  ],
+  "center": [
+   1.0323,
+   4.27,
+   -0.1541
+  ],
+  "double": true
+ },
+ "Ivy": {
+  "vertices": 2524,
+  "indices": 6234,
+  "textured": false,
+  "size": [
+   1.7845,
+   1.9559,
+   0.1757
+  ],
+  "center": [
+   -0.0149,
+   0.0291,
+   -0.1309
+  ],
+  "double": true
+ },
+ "MossA": {
+  "vertices": 586,
+  "indices": 1773,
+  "textured": false,
+  "size": [
+   1.5726,
+   1.639,
+   0.496
+  ],
+  "center": [
+   0.0682,
+   -0.0378,
+   -0.2114
+  ],
+  "double": true
+ },
+ "MossB": {
+  "vertices": 593,
+  "indices": 1734,
+  "textured": false,
+  "size": [
+   1.4688,
+   1.6313,
+   0.6636
+  ],
+  "center": [
+   -0.0425,
+   0.0372,
+   -0.2175
+  ],
+  "double": true
+ },
+ "MossC": {
+  "vertices": 599,
+  "indices": 1725,
+  "textured": false,
+  "size": [
+   1.661,
+   1.3567,
+   0.4881
+  ],
+  "center": [
+   0.0119,
+   0.0606,
+   -0.185
+  ],
+  "double": true
+ },
+ "PineA": {
+  "vertices": 11308,
+  "indices": 23844,
+  "textured": false,
+  "size": [
+   22.9231,
+   60,
+   23.5118
+  ],
+  "center": [
+   -1.1925,
+   29.2,
+   -1.5348
+  ],
+  "double": true
+ },
+ "PineB": {
+  "vertices": 10416,
+  "indices": 22506,
+  "textured": false,
+  "size": [
+   21.4908,
+   60,
+   20.6145
+  ],
+  "center": [
+   -0.006,
+   29.2,
+   -0.3513
+  ],
+  "double": true
+ },
+ "PineFar": {
+  "vertices": 2298,
+  "indices": 7728,
+  "textured": false,
+  "size": [
+   20.048,
+   60,
+   21.2533
+  ],
+  "center": [
+   -0.7747,
+   29.2,
+   -1.081
+  ],
+  "double": true
+ },
+ "Sheet": {
+  "vertices": 1444,
+  "indices": 8214,
+  "textured": false,
+  "size": [
+   1.8594,
+   1.2531,
+   2
+  ],
+  "center": [
+   0,
+   -0.2757,
+   0
+  ],
+  "double": true
+ }
+}

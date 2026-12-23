@@ -1,0 +1,155 @@
+{
+ "DiamondPlate": {
+  "source": "ambientCG DiamondPlate008C (CC0)",
+  "tile": 5,
+  "mean": [
+   0.1479,
+   0.1517,
+   0.1658
+  ]
+ },
+ "Fabric": {
+  "source": "ambientCG Fabric030 (CC0)",
+  "tile": 3,
+  "mean": [
+   0.1054,
+   0.1041,
+   0.1057
+  ]
+ },
+ "Moss": {
+  "source": "ambientCG Moss002 (CC0)",
+  "tile": 5,
+  "mean": [
+   0.0692,
+   0.1328,
+   0.0098
+  ]
+ },
+ "Ground": {
+  "source": "ambientCG Ground048 (CC0)",
+  "tile": 9,
+  "mean": [
+   0.0893,
+   0.0489,
+   0.0332
+  ]
+ },
+ "ForestFloor": {
+  "source": "ambientCG Ground037 (CC0)",
+  "tile": 14,
+  "mean": [
+   0.3174,
+   0.2923,
+   0.0992
+  ]
+ },
+ "Leather": {
+  "source": "ambientCG Leather026 (CC0)",
+  "tile": 4,
+  "mean": [
+   0.0102,
+   0.0095,
+   0.0094
+  ]
+ },
+ "Marble": {
+  "source": "ambientCG Marble012 (CC0)",
+  "tile": 8,
+  "mean": [
+   0.4156,
+   0.4217,
+   0.4692
+  ]
+ },
+ "Metal": {
+  "source": "ambientCG Metal053C (CC0)",
+  "tile": 5,
+  "mean": [
+   0.3782,
+   0.2582,
+   0.194
+  ]
+ },
+ "Concrete": {
+  "source": "ambientCG Concrete044D (CC0)",
+  "tile": 12,
+  "mean": [
+   0.132,
+   0.1184,
+   0.1026
+  ]
+ },
+ "CorrodedMetal": {
+  "source": "ambientCG Rust007 (CC0)",
+  "tile": 6,
+  "mean": [
+   0.2414,
+   0.0688,
+   0.0199
+  ]
+ },
+ "CeramicTiles": {
+  "source": "ambientCG Tiles107 (CC0)",
+  "tile": 9,
+  "mean": [
+   0.9382,
+   0.937,
+   0.9347
+  ]
+ },
+ "Brick": {
+  "source": "ambientCG Bricks097 (CC0)",
+  "tile": 9,
+  "mean": [
+   0.2458,
+   0.1579,
+   0.0977
+  ]
+ },
+ "Cardboard": {
+  "source": "ambientCG Ground054 (CC0)",
+  "tile": 3,
+  "mean": [
+   0.3313,
+   0.2572,
+   0.1548
+  ]
+ },
+ "Wood": {
+  "source": "ambientCG Planks023A (CC0)",
+  "tile": 7,
+  "mean": [
+   0.1007,
+   0.0786,
+   0.061
+  ]
+ },
+ "WoodPlanks": {
+  "source": "ambientCG WoodFloor051 (CC0)",
+  "tile": 9,
+  "mean": [
+   0.328,
+   0.198,
+   0.1118
+  ]
+ },
+ "Plaster": {
+  "source": "ambientCG Plaster003 (CC0)",
+  "tile": 9,
+  "mean": [
+   0.6801,
+   0.6558,
+   0.6351
+  ]
+ },
+ "Bark": {
+  "source": "ambientCG Bark012 (CC0)",
+  "tile": 4,
+  "mean": [
+   0.2546,
+   0.1932,
+   0.0824
+  ]
+ }
+}
